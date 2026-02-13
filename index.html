@@ -2,21 +2,559 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sualoshi Architecture v3.0</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sualoshi Architecture v3.0 | For Sheila</title>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Link ke File CSS Terpisah -->
-    <link rel="stylesheet" href="style.css">
+    <style>
+        /* * Sualoshi Architecture v3.0 - Ultimate Mobile Optimized */
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,800;1,400&family=Playfair+Display:ital,wght@0,400;0,900;1,400;1,900&display=swap');
+
+        :root {
+            --emerald: #10b981;
+            --emerald-dark: #064e3b;
+            --rose-500: #f43f5e;
+            --rose-100: #ffe4e6;
+            --valentine-red: #8e0000;
+            --bg-cream: #FFF9FA;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            background: #000;
+            scroll-behavior: smooth;
+        }
+
+        body { font-family: 'JetBrains Mono', monospace; }
+
+        .stage-hidden { display: none !important; }
+        .icon-spin { animation: spin 2s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes pulse-soft { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; } 50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.7; } }
+
+        /* Universal Screen Wrapper */
+        .screen {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+        }
+
+        /* --- BOOT SCREEN --- */
+        .boot-screen { color: var(--emerald); background: #000; }
+        .boot-container { width: min(450px, 90vw); }
+        .logs-window { 
+            height: 200px; 
+            overflow-y: auto; 
+            text-align: left; 
+            font-size: 0.75rem; 
+            border-left: 2px solid var(--emerald-dark); 
+            padding-left: 12px; 
+            margin: 20px 0; 
+            line-height: 1.5; 
+            scroll-behavior: smooth;
+        }
+        .progress-wrapper { height: 4px; background: var(--emerald-dark); border-radius: 10px; overflow: hidden; }
+        .progress-bar { height: 100%; background: var(--emerald); width: 0; transition: width 0.4s; }
+
+        /* --- AUTH SCREEN --- */
+        .auth-screen { background: #020617; }
+        .title-auth { font-size: clamp(1.8rem, 8vw, 2.5rem); color: white; font-style: italic; margin-bottom: 8px; text-align: center; }
+        .subtitle-auth { font-size: 9px; color: #64748b; letter-spacing: 4px; margin-bottom: 40px; text-transform: uppercase; font-weight: 800; text-align: center; }
+        .fingerprint-wrapper { position: relative; width: 160px; height: 160px; margin: 0 auto 20px; }
+        .scan-button { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #1e293b; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; position: relative; outline: none; transition: border-color 0.2s, color 0.2s; }
+        .finger-icon { width: 60px; height: 60px; color: #334155; transition: color 0.2s; }
+        .circular-progress { position: absolute; inset: 0; transform: rotate(-90deg); pointer-events: none; }
+        .circular-progress circle { fill: none; stroke: var(--emerald); stroke-width: 4; stroke-dasharray: 289.03; stroke-dashoffset: 289.03; transition: stroke-dashoffset 0.1s linear; }
+        .glow-effect { position: absolute; inset: -20px; background: rgba(16, 185, 129, 0.2); filter: blur(30px); border-radius: 50%; opacity: 0; transition: opacity 0.5s; }
+        .status-text { color: #64748b; font-size: 0.75rem; font-style: italic; margin-top: 16px; text-align: center; }
+
+        /* --- TERMINAL --- */
+        .terminal-container { width: min(600px, 95vw); background: rgba(0,0,0,0.85); border: 1px solid var(--emerald-dark); border-radius: 16px; padding: 20px; color: var(--emerald); margin: 0 auto; box-shadow: 0 0 30px rgba(16,185,129,0.2); }
+        .terminal-header { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--emerald-dark); padding-bottom: 8px; margin-bottom: 16px; font-weight: bold; font-size: 0.75rem; }
+        .terminal-body { height: 150px; overflow-y: auto; text-align: left; font-size: 0.8rem; margin-bottom: 20px; opacity: 0.9; line-height: 1.6; scroll-behavior: smooth; }
+        .input-wrapper { display: flex; align-items: center; gap: 10px; background: rgba(6,78,59,0.3); padding: 10px; border-radius: 10px; border: 1px solid var(--emerald-dark); }
+        .input-wrapper input { background: transparent; border: none; outline: none; width: 100%; color: var(--emerald); font-family: inherit; font-size: 0.85rem; text-transform: uppercase; }
+        .input-wrapper input::placeholder { color: #064e3b; opacity: 0.6; font-size: 0.75rem; }
+
+        /* --- 3D CARD --- */
+        .card-screen { background: var(--valentine-red); }
+        .heart-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+        .card-perspective { perspective: 1200px; margin-bottom: 30px; width: 100%; display: flex; justify-content: center; }
+        .card-inner { width: min(300px, 80vw); height: min(450px, 70vh); transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; }
+        .card-face { position: absolute; inset: 0; backface-visibility: hidden; border: 8px solid white; border-radius: 20px; padding: 12px; box-shadow: 0 30px 60px rgba(255, 255, 255, 0.425); }
+        .card-back { background: #fffcfc; transform: rotateY(180deg); }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .inner-border { height: 100%; border: 2px solid #d4b483; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; text-align: center; padding: 10px; }
+        .inner-border.rose { border-color: var(--rose-100); }
+        .recipient h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: #ffffff; font-style: italic; line-height: 1; }
+        .dedication { font-size: 12px; line-height: 1.5; font-style: italic; color: #ffffff; padding: 0 8px; }
+        .love-seal { width: 70px; height: 70px; background: var(--valentine-red); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 900; border: 3px solid white; box-shadow: 0 8px 16px rgba(255, 255, 255, 0.2); }
+        .card-controls { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+        .btn-secondary { background: rgba(255,255,255,0.2); border: none; padding: 8px 20px; border-radius: 50px; color: white; cursor: pointer; font-weight: 800; font-size: 0.7rem; text-transform: uppercase; backdrop-filter: blur(5px); transition: background 0.3s; }
+        .btn-secondary:active { background: rgba(255,255,255,0.4); }
+        .btn-primary { background: white; border: none; padding: 10px 24px; border-radius: 50px; color: var(--valentine-red); font-weight: 900; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 16px rgba(255, 255, 255, 0.2); transition: transform 0.2s, box-shadow 0.2s; }
+        .btn-primary:active { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(255, 255, 255, 0.3); }
+
+        /* --- HOME SCRAPBOOK (MOBILE FIRST) --- */
+        .home-screen { background: var(--valentine-red); width: 100%; position: relative; color: #1a202c; }
+        .pattern-bg { 
+            position: fixed; inset: 0; opacity: 0.1; pointer-events: none; z-index: 0;
+            background-image: linear-gradient(90deg, #ff0000 1px, transparent 1px), linear-gradient(#ff0000 1px, transparent 1px);
+            background-size: 25px 25px;
+        }
+
+        .section { 
+            padding: 60px 16px; 
+            width: 100%; 
+            max-width: 600px; 
+            margin: 0 auto; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            position: relative; 
+            z-index: 10; 
+        }
+
+        .hero { 
+            height: 90vh; 
+            text-align: center; 
+            justify-content: center; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            width: 100%; 
+            position: relative; 
+        }
+        .hero-bg { 
+            position: absolute; 
+            inset: 0; 
+            z-index: -1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        .hero-badge {
+            background: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--rose-500);
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+            border: 2px solid var(--rose-100);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+        .hero-title { 
+            font-family: 'Playfair Display', serif; 
+            font-size: clamp(2.5rem, 15vw, 5rem); 
+            color: var(--white); 
+            font-style: italic; 
+            line-height: 1.1; 
+        }
+        .highlight { 
+            color: var(--rose-500); 
+            text-decoration: underline; 
+            text-decoration-color: var(--rose-100); 
+            text-underline-offset: 8px; 
+        }
+        .floating-heart { 
+            width: min(400px, 70vw); 
+            color: #fff1f2; 
+            position: absolute; 
+            z-index: -1; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            animation: pulse-soft 5s infinite; 
+        }
+        .floating-heart svg {
+            fill: #fff1f2;
+            stroke: none;
+            width: 100%;
+            height: auto;
+        }
+        .scroll-prompt {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #94a3b8;
+            font-size: 0.7rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        .bounce-icon { animation: bounce 2s infinite; width: 20px; height: 20px; }
+
+        /* Timer Section - Mobile Grid 2 kolom */
+        .timer-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 12px; 
+            width: 100%; 
+            max-width: 400px; 
+            margin-top: 20px; 
+        }
+        .time-box { 
+            background: white; 
+            padding: 20px 10px; 
+            border-radius: 24px; 
+            border: 2px solid var(--rose-100); 
+            text-align: center; 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.03); 
+        }
+        .time-box h3 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: clamp(2rem, 10vw, 3rem); 
+            color: var(--valentine-red); 
+            line-height: 1; 
+        }
+        .time-label { 
+            font-size: 9px; 
+            font-weight: 900; 
+            color: #cbd5e1; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            margin-top: 6px; 
+        }
+
+        /* Bouquet */
+        .bouquet-container-fixed { 
+            position: relative; 
+            width: min(280px, 70vw); 
+            aspect-ratio: 1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin-bottom: 30px; 
+        }
+        .bouquet-img { 
+            width: 100%; 
+            height: 100%; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 8px solid white; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+            z-index: 10; 
+            transition: transform 0.5s; 
+        }
+        .bouquet-img:active { transform: scale(1.02); }
+        .glow-sphere { 
+            position: absolute; 
+            inset: -15px; 
+            background: radial-gradient(circle, #fecdd3, transparent 70%); 
+            opacity: 0.6; 
+            filter: blur(30px); 
+            z-index: 1; 
+        }
+        .bouquet-badge { 
+            position: absolute; 
+            bottom: -12px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            background: white; 
+            padding: 6px 20px; 
+            border-radius: 20px; 
+            font-weight: 900; 
+            color: var(--rose-500); 
+            z-index: 20; 
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08); 
+            font-size: 11px; 
+            white-space: nowrap; 
+        }
+        .bouquet-quote { 
+            font-size: 0.95rem; 
+            color: #4a5568; 
+            font-style: italic; 
+            line-height: 1.6; 
+            max-width: 400px; 
+            padding: 0 10px; 
+        }
+
+        /* Envelope */
+        .envelope-box { 
+            background: white; 
+            border: 3px solid var(--rose-100); 
+            border-radius: 24px; 
+            width: min(350px, 90%); 
+            cursor: pointer; 
+            transition: 0.5s cubic-bezier(0.19, 1, 0.22, 1); 
+            margin: 0 auto; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .envelope-box.closed { 
+            height: 160px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        .envelope-box.open { 
+            min-height: 400px; 
+            height: auto; 
+            padding: 30px 20px; 
+            transform: translateY(-15px); 
+        }
+        .mail-icon { 
+            width: 50px; 
+            height: 50px; 
+            color: var(--rose-100); 
+            margin-bottom: 10px; 
+            animation: bounce 2s infinite; 
+        }
+        .env-letter { padding: 15px 0; }
+        .greeting { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.8rem; 
+            color: var(--valentine-red); 
+            margin-bottom: 15px; 
+        }
+        .body-text { 
+            font-size: 0.9rem; 
+            line-height: 1.7; 
+            color: #4a5568; 
+            margin-bottom: 20px; 
+        }
+        .closing-text { 
+            font-style: italic; 
+            font-weight: 800; 
+            color: var(--rose-500); 
+        }
+
+        /* Save Date Card */
+        .save-date-card { 
+            background: white; 
+            border-radius: 40px; 
+            border: 3px solid #fff1f2; 
+            width: 100%; 
+            max-width: 500px; 
+            padding: 40px 16px; 
+            position: relative; 
+            text-align: center; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05); 
+        }
+        .cal-icon-wrapper { 
+            position: absolute; 
+            top: 0; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            background: var(--rose-500); 
+            color: white; 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.8rem; 
+            border: 3px solid white; 
+        }
+        .date-hero { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 12px; 
+            font-family: 'Playfair Display', serif; 
+            font-size: clamp(1.8rem, 6vw, 3rem); 
+            margin: 20px 0; 
+            flex-wrap: wrap; 
+        }
+        .num-box { 
+            border-bottom: 4px solid var(--rose-100); 
+            padding-bottom: 4px; 
+        }
+        .month-text { 
+            color: var(--rose-100); 
+            font-style: italic; 
+        }
+        .venue-details { 
+            margin-top: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px; 
+            color: #4a5568; 
+            font-size: 0.85rem; 
+        }
+        .v-row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 8px; 
+        }
+
+        /* Memory Grid - Mobile 1 kolom */
+        .memory-grid { 
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 30px; 
+            width: 100%; 
+            justify-items: center; 
+            margin-top: 30px; 
+        }
+        .polaroid-card { 
+            background: white; 
+            padding: 12px 12px 45px; 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1); 
+            width: min(280px, 90%); 
+            position: relative; 
+            transition: 0.3s; 
+        }
+        .polaroid-card:active { transform: scale(1.02) rotate(0) !important; }
+        .p-rot-left { transform: rotate(-2deg); }
+        .p-rot-right { transform: rotate(2deg); }
+        .img-frame { aspect-ratio: 1; overflow: hidden; border: 1px solid #f1f5f9; }
+        .img-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .tape-strip { 
+            position: absolute; 
+            top: -15px; 
+            left: 50%; 
+            transform: translateX(-50%) rotate(5deg); 
+            width: 80px; 
+            height: 30px; 
+            background: rgba(251, 207, 232, 0.5); 
+            z-index: 10; 
+        }
+        .caption-text { 
+            position: absolute; 
+            bottom: 12px; 
+            left: 0; 
+            right: 0; 
+            text-align: center; 
+            font-style: italic; 
+            color: #64748b; 
+            font-size: 0.8rem; 
+        }
+
+        .gaming-card { 
+            background: #0f172a; 
+            border-radius: 30px; 
+            padding: 30px 15px; 
+            border: 3px solid var(--rose-500); 
+            color: white; 
+            width: min(280px, 90%); 
+            text-align: center; 
+            transform: rotate(-1deg); 
+            transition: transform 0.3s; 
+        }
+        .gaming-card:active { transform: rotate(0deg) scale(1.02); }
+        .gaming-icon { width: 50px; height: 50px; color: var(--rose-500); margin-bottom: 15px; }
+        .win-streak-tag { 
+            background: var(--rose-500); 
+            padding: 4px 12px; 
+            border-radius: 50px; 
+            display: inline-block; 
+            font-weight: 800; 
+            font-size: 0.7rem; 
+            margin-top: 12px; 
+        }
+
+        /* Music Player (mobile friendly) */
+        .music-player { 
+            position: fixed; 
+            bottom: 15px; 
+            right: 15px; 
+            z-index: 1000; 
+        }
+        .player-widget { 
+            background: white; 
+            padding: 8px; 
+            border-radius: 50px; 
+            display: flex; 
+            gap: 8px; 
+            border: 2px solid var(--rose-100); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+            backdrop-filter: blur(5px); 
+        }
+        .disc { 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            background: #f8fafc; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: #94a3b8; 
+            transition: all 0.3s; 
+        }
+        .disc.playing { 
+            animation: spin 4s linear infinite; 
+            background: var(--rose-500); 
+            color: white; 
+        }
+        .play-btn { 
+            border: none; 
+            background: transparent; 
+            cursor: pointer; 
+            color: var(--rose-500); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 0 5px; 
+        }
+
+        /* Final Statement */
+        .final-container { 
+            padding: 80px 16px; 
+            text-align: center; 
+            width: 100%; 
+        }
+        .final-msg { 
+            font-family: 'Playfair Display', serif; 
+            font-size: clamp(2rem, 8vw, 4rem); 
+            color: var(--white); 
+            font-style: italic; 
+        }
+        .final-sub { 
+            font-size: 0.9rem; 
+            font-weight: 900; 
+            color: var(--rose-500); 
+            text-transform: uppercase; 
+            margin-top: 15px; 
+            letter-spacing: 3px; 
+        }
+        .legal-footer { 
+            padding: 40px 0 20px; 
+            opacity: 0.2; 
+            font-size: 8px; 
+            letter-spacing: 5px; 
+            font-weight: 900; 
+            text-align: center; 
+            width: 100%; 
+        }
+
+        /* Landscape mode adjustments */
+        @media (orientation: landscape) and (max-height: 600px) {
+            .hero { height: auto; min-height: 100vh; }
+            .section { padding: 40px 16px; }
+            .card-inner { height: 60vh; }
+        }
+    </style>
 </head>
 <body class="bg-black">
 
-    <!-- STAGE 1: BOOT -->
+    <!-- STAGE 1: BOOTING -->
     <div id="stage-boot" class="screen boot-screen">
         <div class="boot-container">
             <div class="header-info">
-                <i data-lucide="cpu" class="icon-spin text-emerald"></i>
-                <span class="label">SUALOSHI ARCHITECTURE v3.0</span>
+                <i data-lucide="cpu" class="icon-spin" style="color: var(--emerald);"></i>
+                <span class="label" style="color: var(--emerald);">Happy Valentine's Day!</span>
             </div>
             <div id="boot-logs" class="logs-window"></div>
             <div class="progress-wrapper">
@@ -25,19 +563,19 @@
         </div>
     </div>
 
-    <!-- STAGE 2: AUTH -->
+    <!-- STAGE 2: AUTH BIOMETRIC -->
     <div id="stage-auth" class="screen auth-screen stage-hidden">
         <div class="auth-container">
             <div class="auth-header">
                 <h1 class="title-auth">Access Required</h1>
-                <p class="subtitle-auth">ONLY YOME BIOMETRICS ALLOWED</p>
+                <p class="subtitle-auth">ONLY SHEILA BIOMETRICS ALLOWED</p>
             </div>
             <div class="fingerprint-wrapper">
                 <div id="auth-glow" class="glow-effect"></div>
                 <button id="fingerprint-btn" class="scan-button">
                     <i data-lucide="fingerprint" class="finger-icon"></i>
-                    <svg class="circular-progress">
-                        <circle cx="50%" cy="50%" r="48%" id="auth-circle"></circle>
+                    <svg class="circular-progress" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="46" fill="none" stroke="var(--emerald)" stroke-width="4" stroke-dasharray="289.03" stroke-dashoffset="289.03" id="auth-circle"></circle>
                     </svg>
                 </button>
             </div>
@@ -45,7 +583,7 @@
         </div>
     </div>
 
-    <!-- STAGE 3: TERMINAL -->
+    <!-- STAGE 3: NEURAL TERMINAL -->
     <div id="stage-terminal" class="screen terminal-screen stage-hidden">
         <div class="terminal-container">
             <div class="terminal-header">
@@ -63,13 +601,12 @@
         </div>
     </div>
 
-    <!-- STAGE 4: CARD -->
+    <!-- STAGE 4: THE 3D CARD -->
     <div id="stage-card" class="screen card-screen stage-hidden">
         <div id="heart-background" class="heart-overlay"></div>
-        
         <div class="card-perspective">
             <div id="card-3d" class="card-inner">
-                <!-- FRONT -->
+                <!-- CARD FRONT -->
                 <div class="card-face card-front">
                     <div class="inner-border">
                         <div class="card-title">
@@ -80,29 +617,26 @@
                             <p>Diberikan Kepada:</p>
                             <h2>Sheila</h2>
                         </div>
-                        <p class="dedication">"Karena telah berhasil memecahkan kode terumit di dunia: Logika Ikin. Terima kasih sudah menjadi variabel paling berharga dalam sistem hidupku."</p>
+                        <p class="dedication">"Karena telah berhasil memecahkan kode terumit di dunia."</p>
                         <div class="love-seal">OFFICIAL<br/>LOVE SEAL</div>
-                        <p class="creator-tag">Created by Sualoshi v3.0</p>
                     </div>
                 </div>
-                <!-- BACK -->
+                <!-- CARD BACK -->
                 <div class="card-face card-back">
                     <div class="inner-border rose">
                         <div class="back-header">
                             <h3>Dear Hun,</h3>
-                            <i data-lucide="heart" class="heart-fill"></i>
+                            <i data-lucide="heart" class="heart-fill" style="color: var(--rose-500); fill: var(--rose-500);"></i>
                         </div>
                         <div class="letter-body">
-                            <p>Maaf ya, Ikin emang orangnya kaku dan "kalkulator" banget. Aku lebih jago ngetik kode daripada nulis puisi.</p>
-                            <p>Tapi di balik semua kodingan ini, ada satu data yang nggak pernah berubah: <strong>Aku sayang banget sama kamu.</strong></p>
-                            <p>Makasih udah nemenin aku di masa-masa sulit. Kamu kado terbaik yang pernah aku 'unlock'.</p>
+                            <p>"Like a song that never ends, you’re the melody I’ll always choose to play. Makasih sudah jadi bagian paling tenang di hidup aku yang berisik. Happy Valentine’s Day, Sheila."</p>
+                            <p> <strong>Aku sayang banget sama kamu.</strong></p>
                         </div>
-                        <div class="signature"><p>- Ikin (Sualoshi)</p></div>
+                        <div class="signature"><p>- Iki</p></div>
                     </div>
                 </div>
             </div>
         </div>
-        
         <div class="card-controls">
             <button id="btn-flip" class="btn-secondary">Click Card to Flip</button>
             <button id="btn-enter-home" class="btn-primary">
@@ -111,28 +645,24 @@
         </div>
     </div>
 
-    <!-- STAGE 5: HOME (SCRAPBOOK) -->
+    <!-- STAGE 5: HOME SCRAPBOOK -->
     <div id="stage-home" class="home-screen stage-hidden">
         <div class="pattern-bg"></div>
 
-        <!-- Music Control -->
+        <!-- Float Music Player -->
         <div class="music-player">
             <div class="player-widget">
                <div id="music-icon-container" class="disc">
                    <i data-lucide="music"></i>
                </div>
-               <div class="song-info">
-                   <p class="label">Now Playing</p>
-                   <p class="track">Resonance_Love.mp3</p>
-               </div>
                <button id="music-toggle" class="play-btn">
                    <i data-lucide="play" id="music-btn-icon"></i>
                </button>
             </div>
-            <audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+            <audio id="bg-music" loop src="kota.mp3"></audio>
         </div>
 
-        <!-- Hero -->
+        <!-- HERO SECTION -->
         <section class="hero">
             <div class="hero-bg">
                <i data-lucide="heart" class="floating-heart"></i>
@@ -147,123 +677,316 @@
             </div>
         </section>
 
-        <!-- Counter -->
-        <section class="section counter-section">
+        <!-- TIMER SECTION -->
+        <section class="section">
             <div class="section-header">
               <h2>Every second counts...</h2>
-              <p class="meta">Since 14 February 2025</p>
+              <p class="meta">14 FEBRUARY 2026</p>
             </div>
-            <div class="timer-grid" id="timer-display"></div>
+            <div class="timer-grid" id="timer-display">
+                <!-- Data will be injected here via JS -->
+            </div>
         </section>
 
-        <!-- Tulips -->
-        <section class="section tulip-section">
-            <div class="content-wrapper">
+        <!-- BOUQUET SECTION -->
+        <section class="section bouquet-section">
+            <div class="bouquet-content">
                <h2 class="script-title">For You.</h2>
-               <div class="image-frame group">
-                  <div class="image-glow"></div>
-                  <img src="https://images.unsplash.com/photo-1588661845100-33b2112ba4d5?q=80&w=2070&auto=format&fit=crop" alt="Tulips">
-                  <div class="image-label">Digital Bouquet</div>
+               <div class="bouquet-container-fixed">
+                  <div class="glow-sphere"></div>
+                  <img src="tulip.png" class="bouquet-img" alt="Bouquet" loading="lazy">
+                  <div class="bouquet-badge">Digital Bouquet</div>
                </div>
-               <p class="caption">"I can't buy you fresh flowers right now, but these tulips will never wither. Just like how I feel about you."</p>
+               <p class="bouquet-quote">"I can't buy you fresh flowers right now, but these tulips will never wither. Just like my heart for you."</p>
             </div>
         </section>
 
-        <!-- Letter -->
-        <section class="section envelope-section">
-            <div id="interactive-envelope" class="envelope">
-                <div id="env-closed" class="env-closed">
+        <!-- INTERACTIVE ENVELOPE -->
+        <section class="section">
+            <div id="interactive-envelope" class="envelope-box closed">
+                <div id="env-closed" class="env-placeholder">
                     <i data-lucide="mail" class="mail-icon"></i>
-                    <span class="prompt">Open My Heart</span>
+                    <span class="prompt-text">Open My Heart</span>
                 </div>
-                <div id="env-opened" class="env-opened stage-hidden">
-                    <h4 class="letter-greeting">Dear Sheila,</h4>
-                    <div class="letter-text">
-                        <p>"Aku nggak pernah tau gimana cara mulai nulis ini tanpa kelihatan kaku. Aku bukan Ikin yang puitis, aku Ikin yang teknis."</p>
-                        <p>"Tapi Sheila, kamu adalah satu-satunya orang yang bikin 'Logic Core' aku berhenti mikir untung rugi, dan mulai mikir gimana cara bikin kamu senyum setiap kali kita mabar atau nongkrong di Tropic."</p>
-                        <p>"Makasih udah jadi jangkar pas aku hampir hanyut di 'The Void'. Happy Valentine's Day. Aku janji bakal ganti kacamata kamu nanti."</p>
+                <div id="env-opened" class="env-letter stage-hidden">
+                    <h4 class="greeting">Dear Sheila,</h4>
+                    <div class="body-text">
+                       <p>""Jujur, aku bukan tipe orang yang pinter ngerangkai kata manis tiap hari. Tapi kalau ditanya isi hati, jawabannya cuma satu: Kamu adalah prioritas di balik semua kerja keras aku sekarang. Dari belajar Python sampai nabung reksadana, semuanya ada nama kamu di situ sebagai motivasi.
+
+Empat tahun perbedaan usia kita nggak pernah jadi masalah buatku, karena kedewasaan kamu yang justru bikin aku terus tumbuh. Sabar ya, tunggu aku jemput kamu di Jawa. Happy Valentine's Day.""</p>
                     </div>
-                    <div class="letter-sig">— Ikin</div>
+                    <div class="closing-text">— Iki</div>
                 </div>
             </div>
         </section>
 
-        <!-- Save Date -->
-        <section class="section date-section">
-           <div class="date-card">
-              <div class="calendar-badge">
-                 <i data-lucide="calendar"></i>
-              </div>
+        <!-- SAVE THE DATE CARD -->
+        <section class="section">
+           <div class="save-date-card">
+              <div class="cal-icon-wrapper"><i data-lucide="calendar"></i></div>
               <h2 class="script-title">Save the date</h2>
-              <div class="date-big">
-                 <div class="day">14</div>
-                 <div class="month">FEBRUARY</div>
-                 <div class="year">2026</div>
+              <div class="date-hero">
+                 <div class="num-box">14</div>
+                 <div class="month-text">FEBRUARY</div>
+                 <div class="num-box">2026</div>
               </div>
-              <div class="venue-info">
-                 <div class="time">
-                    <i data-lucide="clock"></i>
-                    <span>19:00 — 21:00</span>
-                 </div>
-                 <div class="location">
-                    <i data-lucide="map-pin"></i>
-                    <span>Our Local Favorite Resto</span>
-                 </div>
+              <div class="venue-details">
+                 <div class="v-row"><i data-lucide="clock"></i> 00:00 — 23:59</div>
+                 <div class="v-row"><i data-lucide="map-pin"></i> TODAYY!!!</div>
               </div>
            </div>
         </section>
 
-        <!-- Memory Wall -->
-        <section class="section memory-section">
-           <div class="section-header">
-              <h2>Bits of Us</h2>
-              <div class="line-divider"></div>
-           </div>
+        <!-- MEMORY GRID -->
+        <section class="section">
+           <div class="section-header"><h2>Bits of Us</h2></div>
            <div class="memory-grid">
-                <!-- Polaroid 1 -->
-                <div class="polaroid p-left">
-                    <div class="tape"></div>
-                    <div class="p-img">
-                        <img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=2071&auto=format&fit=crop">
-                    </div>
-                    <div class="p-caption">
-                        <div class="p-text"><i data-lucide="star"></i> 30s Exposure Stars</div>
-                        <div class="p-date">09.02.26</div>
-                    </div>
+                <div class="polaroid-card p-rot-left">
+                    <div class="tape-strip"></div>
+                    <div class="img-frame"><img src="jepang.jpeg" loading="lazy"></div>
+                    <div class="caption-text">30s Exposure Stars</div>
                 </div>
-                <!-- Polaroid 2 -->
-                <div class="polaroid p-right">
-                    <div class="tape t-rev"></div>
-                    <div class="p-img">
-                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop">
-                    </div>
-                    <div class="p-caption">
-                        <div class="p-text"><i data-lucide="coffee"></i> Tropic Coffee Date</div>
-                        <div class="p-date">12.02.26</div>
-                    </div>
+                <div class="polaroid-card p-rot-right">
+                    <div class="tape-strip t-alt"></div>
+                    <div class="img-frame"><img src="indo.jpeg" loading="lazy"></div>
+                    <div class="caption-text">Coffee Date</div>
                 </div>
-                <!-- Game Card -->
-                <div class="game-card">
-                    <i data-lucide="gamepad-2" class="game-icon"></i>
-                    <h4 class="game-title">THE MANIAC</h4>
-                    <div class="game-badge">37 Streak Win</div>
-                    <p class="game-quote">"I'm MVP in game, but you're MVP in my heart."</p>
+                <div class="gaming-card">
+                    <i data-lucide="gamepad-2" class="gaming-icon"></i>
+                    <h4 class="gaming-title">THE MANIAC</h4>
+                    <div class="win-streak-tag">37 Streak Win</div>
                 </div>
            </div>
         </section>
 
-        <!-- Final -->
-        <section class="final-section">
-           <h3 class="final-text">I love you so much,</h3>
-           <p class="final-quote">MORE THAN ANY CODE I EVER WROTE.</p>
+        <!-- FINAL STATEMENT -->
+        <section class="final-container">
+            <h3 class="final-msg">I love you so much,</h3>
+            <p class="final-sub">MORE THAN ANY CODE I EVER WROTE.</p>
         </section>
-
-        <footer class="footer">
-           Property of Sheila Adriana // Encrypted by Sualoshi
-        </footer>
+        
+        <footer class="legal-footer">Property of Sheila Adriana // Sualoshi v3.0</footer>
     </div>
 
-    <!-- Script -->
-    <script src="script.js"></script>
+    <script>
+        (function() {
+            // Global State
+            let authProgress = 0;
+            let authTimer = null;
+            const anniversaryDate = new Date(2025, 1, 14); // 14 Feb 2025
+
+            // Stage References
+            const stages = {
+                boot: document.getElementById('stage-boot'),
+                auth: document.getElementById('stage-auth'),
+                terminal: document.getElementById('stage-terminal'),
+                card: document.getElementById('stage-card'),
+                home: document.getElementById('stage-home')
+            };
+
+            function switchStage(from, to) {
+                stages[from].classList.add('stage-hidden');
+                stages[to].classList.remove('stage-hidden');
+                window.scrollTo(0, 0);
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+
+            // --- BOOT SEQUENCE ---
+            function runBootSequence() {
+                const logs = [
+                    "Initializing Sualoshi_Core...",
+                    "Loading Emotional_Archives...",
+                    "Bypassing Logic_Gate_v4.0...",
+                    "Syncing Heartbeat_Frequency...",
+                    "Target Found: Sheila...",
+                    "Preparing Resonance_Interface...",
+                    "Booting Complete."
+                ];
+                
+                const logWindow = document.getElementById('boot-logs');
+                const progBar = document.getElementById('boot-progress');
+                let idx = 0;
+
+                const interval = setInterval(() => {
+                    if (idx < logs.length) {
+                        const line = document.createElement('div');
+                        line.style.opacity = '0';
+                        line.style.transform = 'translateX(-8px)';
+                        line.style.transition = '0.3s cubic-bezier(0.1, 0.7, 0.1, 1)';
+                        line.innerHTML = `<span style="opacity: 0.4;">[${new Date().toLocaleTimeString()}]</span> ${logs[idx]}`;
+                        logWindow.appendChild(line);
+                        
+                        setTimeout(() => {
+                            line.style.opacity = '1';
+                            line.style.transform = 'translateX(0)';
+                        }, 30);
+
+                        progBar.style.width = `${((idx + 1) / logs.length) * 100}%`;
+                        idx++;
+                        logWindow.scrollTop = logWindow.scrollHeight;
+                    } else {
+                        clearInterval(interval);
+                        setTimeout(() => switchStage('boot', 'auth'), 1000);
+                    }
+                }, 600);
+            }
+
+            // --- AUTH BIOMETRIC ---
+            const fingerBtn = document.getElementById('fingerprint-btn');
+            const authCircle = document.getElementById('auth-circle');
+            const authGlow = document.getElementById('auth-glow');
+            const authText = document.getElementById('auth-text');
+
+            const circumference = 2 * Math.PI * 46; // ~289.03
+            authCircle.style.strokeDasharray = circumference;
+            authCircle.style.strokeDashoffset = circumference;
+
+            function updateAuthProgress(value) {
+                const offset = circumference - (value / 100) * circumference;
+                authCircle.style.strokeDashoffset = offset;
+                authGlow.style.opacity = value / 100;
+                fingerBtn.style.borderColor = value >= 100 ? 'var(--emerald)' : '#10b981';
+                fingerBtn.style.color = value >= 100 ? 'var(--emerald)' : '#10b981';
+                authText.innerText = value >= 100 ? 'Access Granted' : `Scanning Biometrics: ${value}%`;
+            }
+
+            const startScan = (e) => {
+                e.preventDefault();
+                if (authProgress >= 100) return;
+                authTimer = setInterval(() => {
+                    authProgress += 5;
+                    if (authProgress >= 100) {
+                        authProgress = 100;
+                        clearInterval(authTimer);
+                        updateAuthProgress(100);
+                        setTimeout(() => switchStage('auth', 'terminal'), 800);
+                    } else {
+                        updateAuthProgress(authProgress);
+                    }
+                }, 70);
+            };
+
+            const cancelScan = () => {
+                clearInterval(authTimer);
+                if (authProgress < 100) {
+                    authProgress = 0;
+                    updateAuthProgress(0);
+                    authText.innerText = "Hold fingerprint to initiate resonance...";
+                    fingerBtn.style.borderColor = '#1e293b';
+                    fingerBtn.style.color = '#334155';
+                }
+            };
+
+            fingerBtn.addEventListener('mousedown', startScan);
+            fingerBtn.addEventListener('mouseup', cancelScan);
+            fingerBtn.addEventListener('mouseleave', cancelScan);
+            fingerBtn.addEventListener('touchstart', startScan);
+            fingerBtn.addEventListener('touchend', cancelScan);
+
+            // --- TERMINAL ---
+            const termIn = document.getElementById('terminal-input');
+            const termOut = document.getElementById('terminal-output');
+
+            termIn.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const val = termIn.value.toLowerCase().trim();
+                    const userRow = document.createElement('div');
+                    userRow.innerHTML = `<span style="color: #64748b;">></span> ${termIn.value}`;
+                    termOut.appendChild(userRow);
+
+                    if (val === 'open' || val === 'valentine') {
+                        const systemRow = document.createElement('div');
+                        systemRow.innerText = "Access Granted. Opening Emotional Archives...";
+                        systemRow.style.color = "#fff";
+                        termOut.appendChild(systemRow);
+                        setTimeout(() => switchStage('terminal', 'card'), 1500);
+                    } else {
+                        const errorRow = document.createElement('div');
+                        errorRow.innerText = "Command unrecognized. Hint: 'open'";
+                        errorRow.style.color = "#ef4444";
+                        termOut.appendChild(errorRow);
+                    }
+                    
+                    termIn.value = '';
+                    termOut.scrollTop = termOut.scrollHeight;
+                }
+            });
+
+            // --- 3D CARD ---
+            const card = document.getElementById('card-3d');
+            const flipBtn = document.getElementById('btn-flip');
+            const enterBtn = document.getElementById('btn-enter-home');
+
+            const handleFlip = () => card.classList.toggle('rotate-y-180');
+            flipBtn.addEventListener('click', handleFlip);
+            card.addEventListener('click', handleFlip);
+
+            enterBtn.addEventListener('click', () => {
+                switchStage('card', 'home');
+                startAnniversaryTimer();
+            });
+
+            // --- HOME: TIMER ---
+            let timerInterval = null;
+            function startAnniversaryTimer() {
+                if (timerInterval) clearInterval(timerInterval);
+                const box = document.getElementById('timer-display');
+                function refresh() {
+                    const now = new Date();
+                    const diff = now - anniversaryDate;
+                    
+                    const data = [
+                        { l: 'Days', v: Math.floor(diff / (1000 * 60 * 60 * 24)) },
+                        { l: 'Hours', v: Math.floor((diff / (1000 * 60 * 60)) % 24) },
+                        { l: 'Mins', v: Math.floor((diff / 1000 / 60) % 60) },
+                        { l: 'Secs', v: Math.floor((diff / 1000) % 60) }
+                    ];
+
+                    box.innerHTML = data.map(item => `
+                        <div class="time-box">
+                            <h3>${item.v}</h3>
+                            <div class="time-label">${item.l}</div>
+                        </div>
+                    `).join('');
+                }
+                refresh();
+                timerInterval = setInterval(refresh, 1000);
+            }
+
+            // --- ENVELOPE INTERACTION ---
+            const env = document.getElementById('interactive-envelope');
+            env.addEventListener('click', () => {
+                env.classList.toggle('closed');
+                env.classList.toggle('open');
+                document.getElementById('env-closed').classList.toggle('stage-hidden');
+                document.getElementById('env-opened').classList.toggle('stage-hidden');
+            });
+
+            // --- MUSIC PLAYER ---
+            const song = document.getElementById('bg-music');
+            const toggle = document.getElementById('music-toggle');
+            const icon = document.getElementById('music-btn-icon');
+            const disc = document.getElementById('music-icon-container');
+
+            toggle.addEventListener('click', () => {
+                if (song.paused) {
+                    song.play();
+                    icon.setAttribute('data-lucide', 'pause');
+                    disc.classList.add('playing');
+                } else {
+                    song.pause();
+                    icon.setAttribute('data-lucide', 'play');
+                    disc.classList.remove('playing');
+                }
+                lucide.createIcons();
+            });
+
+            // --- INIT ---
+            window.addEventListener('load', () => {
+                lucide.createIcons();
+                runBootSequence();
+            });
+        })();
+    </script>
 </body>
 </html>

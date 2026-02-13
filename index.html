@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sualoshi Architecture v3.0</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Link ke File CSS Terpisah -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black">
+
+    <!-- STAGE 1: BOOT -->
+    <div id="stage-boot" class="screen boot-screen">
+        <div class="boot-container">
+            <div class="header-info">
+                <i data-lucide="cpu" class="icon-spin text-emerald"></i>
+                <span class="label">SUALOSHI ARCHITECTURE v3.0</span>
+            </div>
+            <div id="boot-logs" class="logs-window"></div>
+            <div class="progress-wrapper">
+                <div id="boot-progress" class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAGE 2: AUTH -->
+    <div id="stage-auth" class="screen auth-screen stage-hidden">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1 class="title-auth">Access Required</h1>
+                <p class="subtitle-auth">ONLY YOME BIOMETRICS ALLOWED</p>
+            </div>
+            <div class="fingerprint-wrapper">
+                <div id="auth-glow" class="glow-effect"></div>
+                <button id="fingerprint-btn" class="scan-button">
+                    <i data-lucide="fingerprint" class="finger-icon"></i>
+                    <svg class="circular-progress">
+                        <circle cx="50%" cy="50%" r="48%" id="auth-circle"></circle>
+                    </svg>
+                </button>
+            </div>
+            <p id="auth-text" class="status-text">Hold fingerprint to initiate resonance...</p>
+        </div>
+    </div>
+
+    <!-- STAGE 3: TERMINAL -->
+    <div id="stage-terminal" class="screen terminal-screen stage-hidden">
+        <div class="terminal-container">
+            <div class="terminal-header">
+                <i data-lucide="terminal" class="term-icon"></i>
+                <span>Neural Command Center</span>
+            </div>
+            <div id="terminal-output" class="terminal-body">
+                <div>System Decrypted. Awaiting Command... Type 'open' to see your gift.</div>
+            </div>
+            <div class="input-wrapper">
+                <i data-lucide="chevron-right"></i>
+                <input id="terminal-input" type="text" autofocus placeholder="Type 'open'...">
+                <i data-lucide="sparkles" class="sparkle-icon"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAGE 4: CARD -->
+    <div id="stage-card" class="screen card-screen stage-hidden">
+        <div id="heart-background" class="heart-overlay"></div>
+        
+        <div class="card-perspective">
+            <div id="card-3d" class="card-inner">
+                <!-- FRONT -->
+                <div class="card-face card-front">
+                    <div class="inner-border">
+                        <div class="card-title">
+                            <h3>Happy Valentine</h3>
+                            <div class="divider"></div>
+                        </div>
+                        <div class="recipient">
+                            <p>Diberikan Kepada:</p>
+                            <h2>Sheila</h2>
+                        </div>
+                        <p class="dedication">"Karena telah berhasil memecahkan kode terumit di dunia: Logika Ikin. Terima kasih sudah menjadi variabel paling berharga dalam sistem hidupku."</p>
+                        <div class="love-seal">OFFICIAL<br/>LOVE SEAL</div>
+                        <p class="creator-tag">Created by Sualoshi v3.0</p>
+                    </div>
+                </div>
+                <!-- BACK -->
+                <div class="card-face card-back">
+                    <div class="inner-border rose">
+                        <div class="back-header">
+                            <h3>Dear Hun,</h3>
+                            <i data-lucide="heart" class="heart-fill"></i>
+                        </div>
+                        <div class="letter-body">
+                            <p>Maaf ya, Ikin emang orangnya kaku dan "kalkulator" banget. Aku lebih jago ngetik kode daripada nulis puisi.</p>
+                            <p>Tapi di balik semua kodingan ini, ada satu data yang nggak pernah berubah: <strong>Aku sayang banget sama kamu.</strong></p>
+                            <p>Makasih udah nemenin aku di masa-masa sulit. Kamu kado terbaik yang pernah aku 'unlock'.</p>
+                        </div>
+                        <div class="signature"><p>- Ikin (Sualoshi)</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-controls">
+            <button id="btn-flip" class="btn-secondary">Click Card to Flip</button>
+            <button id="btn-enter-home" class="btn-primary">
+                Enter My Heart <i data-lucide="chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- STAGE 5: HOME (SCRAPBOOK) -->
+    <div id="stage-home" class="home-screen stage-hidden">
+        <div class="pattern-bg"></div>
+
+        <!-- Music Control -->
+        <div class="music-player">
+            <div class="player-widget">
+               <div id="music-icon-container" class="disc">
+                   <i data-lucide="music"></i>
+               </div>
+               <div class="song-info">
+                   <p class="label">Now Playing</p>
+                   <p class="track">Resonance_Love.mp3</p>
+               </div>
+               <button id="music-toggle" class="play-btn">
+                   <i data-lucide="play" id="music-btn-icon"></i>
+               </button>
+            </div>
+            <audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+        </div>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-bg">
+               <i data-lucide="heart" class="floating-heart"></i>
+            </div>
+            <div class="hero-badge">System Connected Forever</div>
+            <h1 class="hero-title">
+                Will you be my<br/><span class="highlight">Valentine?</span>
+            </h1>
+            <div class="scroll-prompt">
+                <p>Scroll to explore my heart</p>
+                <i data-lucide="chevron-down" class="bounce-icon"></i>
+            </div>
+        </section>
+
+        <!-- Counter -->
+        <section class="section counter-section">
+            <div class="section-header">
+              <h2>Every second counts...</h2>
+              <p class="meta">Since 14 February 2025</p>
+            </div>
+            <div class="timer-grid" id="timer-display"></div>
+        </section>
+
+        <!-- Tulips -->
+        <section class="section tulip-section">
+            <div class="content-wrapper">
+               <h2 class="script-title">For You.</h2>
+               <div class="image-frame group">
+                  <div class="image-glow"></div>
+                  <img src="https://images.unsplash.com/photo-1588661845100-33b2112ba4d5?q=80&w=2070&auto=format&fit=crop" alt="Tulips">
+                  <div class="image-label">Digital Bouquet</div>
+               </div>
+               <p class="caption">"I can't buy you fresh flowers right now, but these tulips will never wither. Just like how I feel about you."</p>
+            </div>
+        </section>
+
+        <!-- Letter -->
+        <section class="section envelope-section">
+            <div id="interactive-envelope" class="envelope">
+                <div id="env-closed" class="env-closed">
+                    <i data-lucide="mail" class="mail-icon"></i>
+                    <span class="prompt">Open My Heart</span>
+                </div>
+                <div id="env-opened" class="env-opened stage-hidden">
+                    <h4 class="letter-greeting">Dear Sheila,</h4>
+                    <div class="letter-text">
+                        <p>"Aku nggak pernah tau gimana cara mulai nulis ini tanpa kelihatan kaku. Aku bukan Ikin yang puitis, aku Ikin yang teknis."</p>
+                        <p>"Tapi Sheila, kamu adalah satu-satunya orang yang bikin 'Logic Core' aku berhenti mikir untung rugi, dan mulai mikir gimana cara bikin kamu senyum setiap kali kita mabar atau nongkrong di Tropic."</p>
+                        <p>"Makasih udah jadi jangkar pas aku hampir hanyut di 'The Void'. Happy Valentine's Day. Aku janji bakal ganti kacamata kamu nanti."</p>
+                    </div>
+                    <div class="letter-sig">— Ikin</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Save Date -->
+        <section class="section date-section">
+           <div class="date-card">
+              <div class="calendar-badge">
+                 <i data-lucide="calendar"></i>
+              </div>
+              <h2 class="script-title">Save the date</h2>
+              <div class="date-big">
+                 <div class="day">14</div>
+                 <div class="month">FEBRUARY</div>
+                 <div class="year">2026</div>
+              </div>
+              <div class="venue-info">
+                 <div class="time">
+                    <i data-lucide="clock"></i>
+                    <span>19:00 — 21:00</span>
+                 </div>
+                 <div class="location">
+                    <i data-lucide="map-pin"></i>
+                    <span>Our Local Favorite Resto</span>
+                 </div>
+              </div>
+           </div>
+        </section>
+
+        <!-- Memory Wall -->
+        <section class="section memory-section">
+           <div class="section-header">
+              <h2>Bits of Us</h2>
+              <div class="line-divider"></div>
+           </div>
+           <div class="memory-grid">
+                <!-- Polaroid 1 -->
+                <div class="polaroid p-left">
+                    <div class="tape"></div>
+                    <div class="p-img">
+                        <img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=2071&auto=format&fit=crop">
+                    </div>
+                    <div class="p-caption">
+                        <div class="p-text"><i data-lucide="star"></i> 30s Exposure Stars</div>
+                        <div class="p-date">09.02.26</div>
+                    </div>
+                </div>
+                <!-- Polaroid 2 -->
+                <div class="polaroid p-right">
+                    <div class="tape t-rev"></div>
+                    <div class="p-img">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop">
+                    </div>
+                    <div class="p-caption">
+                        <div class="p-text"><i data-lucide="coffee"></i> Tropic Coffee Date</div>
+                        <div class="p-date">12.02.26</div>
+                    </div>
+                </div>
+                <!-- Game Card -->
+                <div class="game-card">
+                    <i data-lucide="gamepad-2" class="game-icon"></i>
+                    <h4 class="game-title">THE MANIAC</h4>
+                    <div class="game-badge">37 Streak Win</div>
+                    <p class="game-quote">"I'm MVP in game, but you're MVP in my heart."</p>
+                </div>
+           </div>
+        </section>
+
+        <!-- Final -->
+        <section class="final-section">
+           <h3 class="final-text">I love you so much,</h3>
+           <p class="final-quote">MORE THAN ANY CODE I EVER WROTE.</p>
+        </section>
+
+        <footer class="footer">
+           Property of Sheila Adriana // Encrypted by Sualoshi
+        </footer>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
